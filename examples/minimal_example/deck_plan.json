@@ -1,0 +1,162 @@
+{
+  "case_id": "synthetic-z06-minimal-demo",
+  "mode": "create",
+  "audience": "ML systems researchers (8-minute lab seminar)",
+  "goal": "Communicate why AT-Gate meets <50 ms latency without losing retrieval accuracy, plus its boundary conditions",
+  "duration_minutes": 8,
+  "slide_count": 5,
+  "title_font_size": 25,
+  "body_font_size": 16,
+  "max_bullets_per_slide": 5,
+  "footer": "Synthetic Demo | AT-Gate Paper-to-Slides Example",
+  "slides": [
+    {
+      "layout": "cover",
+      "role": "cover",
+      "title": "Adaptive Token Pruning Cuts Reranking Latency 2.9x Under 50 ms Budgets",
+      "subtitle": "A. Researcher & B. Collaborator | Synthetic Demo Excerpt (8-Minute Seminar)",
+      "time_seconds": 35,
+      "notes": {
+        "spoken_opening": "Today I will walk through AT-Gate, a lightweight pre-filter that makes long-context reranking practical under strict 50 ms latency budgets.",
+        "transition": "Let us first look at why standard cross-encoders fail this latency constraint."
+      }
+    },
+    {
+      "layout": "content",
+      "role": "problem",
+      "title": "Full cross-attention over 4,096 tokens violates 50 ms real-time budgets",
+      "claim": "DenseCross-4K requires 142.0 ms/query at L=4096 tokens, nearly 3x above the 50 ms target.",
+      "metrics": [
+        {"value": "142.0 ms", "label": "Baseline Latency", "unit_or_context": "L = 4,096 tokens"},
+        {"value": "< 50 ms", "label": "Target Budget", "unit_or_context": "Real-time SLA"},
+        {"value": "O(L^2)", "label": "Attention Scaling", "unit_or_context": "Quadratic bottleneck"}
+      ],
+      "bullets": [
+        "**Quadratic bottleneck**: Cross-encoder self-attention scales as O(L^2) with document length.",
+        "**Latency gap**: At 4,096 tokens, DenseCross-4K runs at 142.0 ms/query on a single GPU.",
+        "**Naive pruning fails**: Uniformly dropping 65% of tokens degrades nDCG@10 by 8.6 points."
+      ],
+      "evidence": [
+        {
+          "file": "sample_paper_excerpt.md",
+          "locator": "Sec. 1 (p. 1) & Table 1 (p. 3)",
+          "figure_or_table": "Table 1 baseline row",
+          "evidence_type": "experimental_data",
+          "attribution": "this_paper"
+        }
+      ],
+      "time_seconds": 90,
+      "notes": {
+        "spoken_opening": "Cross-encoders remain the gold standard for reranking quality, yet their quadratic cost blocks deployment on full scientific articles.",
+        "key_emphasis": "Point out that naive random pruning solves speed (54.1 ms) only by collapsing nDCG@10 from 74.8% to 66.2%.",
+        "transition": "This raises our central question: can we prune 65% of blocks selectively before cross-attention?"
+      }
+    },
+    {
+      "layout": "content",
+      "role": "method",
+      "title": "AT-Gate filters 65% of blocks with a 0.8M-parameter salience gate",
+      "claim": "A lightweight linear gate scores paragraphs first and feeds only the top 35% into full cross-attention.",
+      "bullets": [
+        "**Stage 1 (Salience gate)**: A 0.8M-parameter linear projection scores paragraph-level relevance.",
+        "**Stage 2 (Selective attention)**: Only the top 35% highest-scoring blocks enter the full transformer.",
+        "**Joint objective**: Trained end-to-end combining nDCG@10 ranking loss with FLOPs regularization."
+      ],
+      "callout": "Design principle: spend <2% compute on coarse block triage to save >65% downstream attention FLOPs.",
+      "evidence": [
+        {
+          "file": "sample_paper_excerpt.md",
+          "locator": "Sec. 2 (p. 2), Budget-Aware Training",
+          "figure_or_table": "Sec. 2.1 method description",
+          "evidence_type": "method_schematic",
+          "attribution": "this_paper"
+        }
+      ],
+      "time_seconds": 100,
+      "notes": {
+        "spoken_opening": "Instead of uniform token dropping, AT-Gate inserts a tiny 0.8M-parameter block scorer ahead of the heavy cross-encoder.",
+        "limitations_and_conditions": "The gate operates on paragraph blocks rather than individual tokens to keep memory coalesced.",
+        "transition": "Let us verify whether keeping 35% of blocks preserves retrieval accuracy on Table 1."
+      }
+    },
+    {
+      "layout": "content",
+      "role": "results",
+      "title": "AT-Gate-35% achieves 2.92x speedup while preserving 99.6% of baseline nDCG@10",
+      "claim": "AT-Gate-35% cuts latency from 142.0 ms to 48.6 ms with 74.5% vs 74.8% nDCG@10.",
+      "bullets": [
+        "**Latency goal met**: Drops inference time to 48.6 ms/query (2.92x faster than DenseCross-4K).",
+        "**Accuracy preserved**: Reaches 74.5% nDCG@10 vs 74.8% baseline (within ±0.4% seed SD)."
+      ],
+      "table": {
+        "headers": ["Model", "Latency (ms/query)", "nDCG@10 (%)", "Retained Tokens"],
+        "rows": [
+          ["DenseCross-4K (Baseline)", "142.0", "74.8", "100%"],
+          ["RandomDrop-35%", "54.1", "66.2", "35%"],
+          ["AT-Gate-35% (Ours)", "48.6", "74.5", "35%"]
+        ],
+        "highlight_rows": [2],
+        "caption": "Table 1: Latency and ranking accuracy at L=4,096 tokens (mean across 3 seeds, SD ±0.4%).",
+        "source_ref": "Table 1 (p. 3)"
+      },
+      "evidence": [
+        {
+          "file": "sample_paper_excerpt.md",
+          "locator": "Sec. 3 (p. 3), Table 1",
+          "figure_or_table": "Table 1",
+          "evidence_type": "experimental_data",
+          "attribution": "this_paper"
+        }
+      ],
+      "time_seconds": 120,
+      "notes": {
+        "spoken_opening": "Table 1 compares our method against both the unpruned baseline and a matched-budget random pruning control.",
+        "key_emphasis": "Emphasize the 8.3-point nDCG@10 advantage over RandomDrop-35% at an even lower latency (48.6 ms vs 54.1 ms).",
+        "qa_backup": "Three random seeds gave ±0.4% SD; thus the 0.3-point gap to DenseCross-4K is not statistically significant."
+      }
+    },
+    {
+      "layout": "two_column",
+      "role": "limitations",
+      "title": "Boundary conditions and takeaway for real-time retrieval",
+      "claim": "AT-Gate succeeds on sparse scientific texts up to 4,096 tokens, but degrades on dense legal contracts.",
+      "columns": [
+        {
+          "heading": "Verified Boundaries & Limitations",
+          "bullets": [
+            "**Domain scope**: Tested only on English scientific abstracts (L <= 4,096).",
+            "**Dense text risk**: Fixed 35% retention drops nDCG@10 by -2.1% on dense legal contracts.",
+            "**Multi-hop gap**: Cross-table multi-hop reasoning remains untested."
+          ]
+        },
+        {
+          "heading": "Core Conclusion",
+          "bullets": [
+            "**Sub-50 ms viable**: Learned coarse block gating meets real-time budgets (48.6 ms).",
+            "**Future work**: Dynamic per-query keep ratios to avoid fixed 35% truncation."
+          ]
+        }
+      ],
+      "callout": "Bottom line: Use AT-Gate when relevant evidence is sparse; adopt adaptive keep-k for dense documents.",
+      "evidence": [
+        {
+          "file": "sample_paper_excerpt.md",
+          "locator": "Sec. 4 (p. 4), Limitations & Conclusion",
+          "figure_or_table": "Sec. 4",
+          "evidence_type": "experimental_data",
+          "attribution": "this_paper"
+        }
+      ],
+      "time_seconds": 95,
+      "notes": {
+        "spoken_opening": "Before concluding, let us be explicit about where a fixed 35% pruning budget breaks down.",
+        "limitations_and_conditions": "Dense legal documents spread evidence across many clauses, causing a 2.1-point drop under fixed pruning.",
+        "transition": "Thank you—happy to take questions on dynamic keep ratios or multi-hop benchmarks."
+      }
+    }
+  ],
+  "uncertainties": [],
+  "change_log": [
+    {"version": 1, "summary": "Synthetic 5-slide demonstration deck plan"}
+  ]
+}

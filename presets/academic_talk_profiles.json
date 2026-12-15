@@ -1,0 +1,88 @@
+{
+  "profiles": {
+    "lightning_5min": {
+      "duration_minutes": 5,
+      "recommended_slides": [5, 6],
+      "max_bullets_per_slide": 4,
+      "max_bullet_characters": 110,
+      "body_font_size": 17,
+      "title_font_size": 26,
+      "narrative_allocation": [
+        {"role": "cover", "slides": 1, "seconds": 25},
+        {"role": "problem", "slides": 1, "seconds": 55},
+        {"role": "method", "slides": 1, "seconds": 75},
+        {"role": "results", "slides": 1, "seconds": 95},
+        {"role": "conclusion", "slides": 1, "seconds": 50}
+      ],
+      "notes_guidance": "Focus on single core contribution and flagship quantitative result; push secondary ablations to Q&A backup."
+    },
+    "conference_12min": {
+      "duration_minutes": 12,
+      "recommended_slides": [10, 12],
+      "max_bullets_per_slide": 5,
+      "max_bullet_characters": 135,
+      "body_font_size": 16,
+      "title_font_size": 26,
+      "narrative_allocation": [
+        {"role": "cover", "slides": 1, "seconds": 35},
+        {"role": "problem", "slides": 2, "seconds": 120},
+        {"role": "method", "slides": 2, "seconds": 170},
+        {"role": "results", "slides": 3, "seconds": 240},
+        {"role": "limitations", "slides": 1, "seconds": 75},
+        {"role": "conclusion", "slides": 1, "seconds": 60}
+      ],
+      "notes_guidance": "10 minutes spoken + 2 minutes Q&A buffer; keep every slide to one assertive claim with explicit figure/table evidence."
+    },
+    "journal_club_15min": {
+      "duration_minutes": 15,
+      "recommended_slides": [11, 14],
+      "max_bullets_per_slide": 5,
+      "max_bullet_characters": 145,
+      "body_font_size": 15,
+      "title_font_size": 25,
+      "narrative_allocation": [
+        {"role": "cover", "slides": 1, "seconds": 40},
+        {"role": "problem", "slides": 2, "seconds": 140},
+        {"role": "method", "slides": 3, "seconds": 220},
+        {"role": "results", "slides": 4, "seconds": 300},
+        {"role": "limitations", "slides": 2, "seconds": 130},
+        {"role": "conclusion", "slides": 1, "seconds": 70}
+      ],
+      "notes_guidance": "Highlight experimental setup assumptions, baseline fairness, statistical significance/sample sizes, and methodological caveats."
+    },
+    "seminar_20min": {
+      "duration_minutes": 20,
+      "recommended_slides": [14, 18],
+      "max_bullets_per_slide": 5,
+      "max_bullet_characters": 150,
+      "body_font_size": 15,
+      "title_font_size": 25,
+      "narrative_allocation": [
+        {"role": "cover", "slides": 1, "seconds": 45},
+        {"role": "problem", "slides": 3, "seconds": 210},
+        {"role": "method", "slides": 4, "seconds": 330},
+        {"role": "results", "slides": 5, "seconds": 420},
+        {"role": "limitations", "slides": 2, "seconds": 120},
+        {"role": "conclusion", "slides": 1, "seconds": 75}
+      ],
+      "notes_guidance": "Include section dividers if multi-part; separate main quantitative comparisons from ablation/mechanism slides."
+    },
+    "executive_non_specialist_10min": {
+      "duration_minutes": 10,
+      "recommended_slides": [8, 10],
+      "max_bullets_per_slide": 4,
+      "max_bullet_characters": 120,
+      "body_font_size": 17,
+      "title_font_size": 26,
+      "narrative_allocation": [
+        {"role": "cover", "slides": 1, "seconds": 30},
+        {"role": "problem", "slides": 2, "seconds": 130},
+        {"role": "method", "slides": 2, "seconds": 130},
+        {"role": "results", "slides": 2, "seconds": 180},
+        {"role": "limitations", "slides": 1, "seconds": 70},
+        {"role": "conclusion", "slides": 1, "seconds": 60}
+      ],
+      "notes_guidance": "Translate domain jargon and equations into intuition on slides; preserve exact technical parameters and caveats in speaker notes."
+    }
+  }
+}
